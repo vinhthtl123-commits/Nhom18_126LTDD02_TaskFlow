@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingVertical="7dp">
+
+    <CheckBox
+        android:id="@+id/cbSubtask"
+        android:layout_width="22dp"
+        android:layout_height="22dp"
+        android:background="@drawable/bg_task_checkbox"
+        android:button="@null" />
+
+    <TextView
+        android:id="@+id/tvSubtaskTitle"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="12dp"
+        android:layout_weight="1"
+        android:text="Tổng hợp nội dung"
+        android:textColor="@color/text_primary"
+        android:textSize="14.5sp" />
+
+    <ImageView
+        android:id="@+id/btnRemoveSubtask"
+        android:layout_width="26dp"
+        android:layout_height="26dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:padding="5dp"
+        android:src="@drawable/ic_close" />
+</LinearLayout>

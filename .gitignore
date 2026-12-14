@@ -1,0 +1,27 @@
+# Gradle & Build
+.gradle/
+build/
+app/build/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Local & Sensitive Configuration (NEVER commit API keys)
+local.properties
+/local.properties
+
+# Android Studio / IntelliJ
+.idea/
+*.iml
+
+# Compiled Android Artifacts & Keystores
+*.apk
+*.aab
+*.ap_
+*.dex
+*.jks
+*.keystore
+
+# OS
+.DS_Store
+Thumbs.db

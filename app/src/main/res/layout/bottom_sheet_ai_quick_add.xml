@@ -1,0 +1,293 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/bg_card"
+    android:orientation="vertical"
+    android:paddingHorizontal="20dp"
+    android:paddingTop="12dp"
+    android:paddingBottom="28dp">
+
+    <!-- Drag Handle -->
+    <View
+        android:layout_width="40dp"
+        android:layout_height="4dp"
+        android:layout_gravity="center_horizontal"
+        android:background="@drawable/bg_btn_soft"
+        android:backgroundTint="#CBD5E1" />
+
+    <!-- Header Row -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <FrameLayout
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:background="@drawable/bg_ai_icon_box">
+
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_sparkle_ai" />
+        </FrameLayout>
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_weight="1"
+            android:text="Thêm nhanh bằng AI"
+            android:textColor="@color/text_primary"
+            android:textSize="19sp"
+            android:textStyle="bold" />
+
+        <ImageView
+            android:id="@+id/btnCloseAi"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:padding="6dp"
+            android:src="@drawable/ic_close" />
+    </LinearLayout>
+
+    <!-- Gradient-bordered Prompt Input Box -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:background="@drawable/bg_ai_prompt_border"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="14dp">
+
+        <EditText
+            android:id="@+id/etAiPrompt"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="10dp"
+            android:layout_weight="1"
+            android:background="@null"
+            android:inputType="textMultiLine"
+            android:lineSpacingExtra="3dp"
+            android:maxLines="3"
+            android:text="Nói hoặc gõ: Nộp báo cáo 2 thứ Hai 8h, ưu tiên cao"
+            android:textColor="@color/text_primary"
+            android:textSize="14.5sp"
+            android:textStyle="bold" />
+
+        <FrameLayout
+            android:id="@+id/btnScanImage"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:layout_marginEnd="8dp"
+            android:background="@drawable/bg_btn_soft"
+            android:clickable="true"
+            android:focusable="true">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:text="📷"
+                android:textSize="18sp" />
+        </FrameLayout>
+
+        <FrameLayout
+            android:id="@+id/btnVoiceMic"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:background="@drawable/bg_mic_gradient"
+            android:clickable="true"
+            android:focusable="true">
+
+            <ImageView
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_mic" />
+        </FrameLayout>
+    </LinearLayout>
+
+    <!-- AI Reply Bubble (Roast / Polite + TTS + Replay button) -->
+    <LinearLayout
+        android:id="@+id/layoutAiReplyBubble"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:background="@drawable/bg_ai_banner"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="14dp"
+        android:paddingVertical="10dp"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/tvAiReplyBubble"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text=""
+            android:textColor="@color/text_ai_banner"
+            android:textSize="13.5sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/btnReplayAiVoice"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:layout_marginStart="8dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:gravity="center"
+            android:text="🔊"
+            android:textSize="18sp" />
+    </LinearLayout>
+
+    <!-- Parsed Task Preview Card -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:background="@drawable/bg_card_rounded"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- Card Header -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Xem trước công việc"
+                android:textColor="@color/text_primary"
+                android:textSize="14.5sp"
+                android:textStyle="bold" />
+
+            <ProgressBar
+                android:id="@+id/pbAiAnalyzing"
+                style="?android:attr/progressBarStyleSmall"
+                android:layout_width="16dp"
+                android:layout_height="16dp"
+                android:layout_marginEnd="6dp"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/tvAiAnalyzeStatus"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="✓ Đã phân tích"
+                android:textColor="#0D9488"
+                android:textSize="12.5sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- Row 1: Tên -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+            <TextView android:layout_width="76dp" android:layout_height="wrap_content" android:text="Tên" android:textColor="@color/text_secondary" android:textSize="13.5sp" />
+            <TextView android:id="@+id/tvParsedTitle" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Nộp báo cáo 2" android:textColor="@color/text_primary" android:textSize="14sp" android:textStyle="bold" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:background="@drawable/bg_pill_remaining" android:paddingHorizontal="7dp" android:paddingVertical="2dp" android:text="AI" android:textColor="@color/primary" android:textSize="11sp" android:textStyle="bold" />
+            <ImageView android:layout_width="15dp" android:layout_height="15dp" android:layout_marginStart="8dp" android:src="@drawable/ic_edit" />
+        </LinearLayout>
+
+        <!-- Row 2: Hạn -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+            <TextView android:layout_width="76dp" android:layout_height="wrap_content" android:text="Hạn" android:textColor="@color/text_secondary" android:textSize="13.5sp" />
+            <TextView android:id="@+id/tvParsedDate" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Thứ Hai, 20/10" android:textColor="@color/text_primary" android:textSize="14sp" android:textStyle="bold" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:background="@drawable/bg_pill_remaining" android:paddingHorizontal="7dp" android:paddingVertical="2dp" android:text="AI" android:textColor="@color/primary" android:textSize="11sp" android:textStyle="bold" />
+            <ImageView android:layout_width="15dp" android:layout_height="15dp" android:layout_marginStart="8dp" android:src="@drawable/ic_edit" />
+        </LinearLayout>
+
+        <!-- Row 3: Giờ -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+            <TextView android:layout_width="76dp" android:layout_height="wrap_content" android:text="Giờ" android:textColor="@color/text_secondary" android:textSize="13.5sp" />
+            <TextView android:id="@+id/tvParsedTime" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="08:00" android:textColor="@color/text_primary" android:textSize="14sp" android:textStyle="bold" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:background="@drawable/bg_pill_remaining" android:paddingHorizontal="7dp" android:paddingVertical="2dp" android:text="AI" android:textColor="@color/primary" android:textSize="11sp" android:textStyle="bold" />
+            <ImageView android:layout_width="15dp" android:layout_height="15dp" android:layout_marginStart="8dp" android:src="@drawable/ic_edit" />
+        </LinearLayout>
+
+        <!-- Row 4: Ưu tiên -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+            <TextView android:layout_width="76dp" android:layout_height="wrap_content" android:text="Ưu tiên" android:textColor="@color/text_secondary" android:textSize="13.5sp" />
+            <TextView android:id="@+id/tvParsedPriority" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Cao" android:textColor="@color/priority_high_text" android:textSize="14sp" android:textStyle="bold" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:background="@drawable/bg_pill_remaining" android:paddingHorizontal="7dp" android:paddingVertical="2dp" android:text="AI" android:textColor="@color/primary" android:textSize="11sp" android:textStyle="bold" />
+            <ImageView android:layout_width="15dp" android:layout_height="15dp" android:layout_marginStart="8dp" android:src="@drawable/ic_edit" />
+        </LinearLayout>
+
+        <!-- Row 5: Danh mục -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+            <TextView android:layout_width="76dp" android:layout_height="wrap_content" android:text="Danh mục" android:textColor="@color/text_secondary" android:textSize="13.5sp" />
+            <TextView android:id="@+id/tvParsedCategory" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Học tập" android:textColor="@color/text_primary" android:textSize="14sp" android:textStyle="bold" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:background="@drawable/bg_pill_remaining" android:paddingHorizontal="7dp" android:paddingVertical="2dp" android:text="AI" android:textColor="@color/primary" android:textSize="11sp" android:textStyle="bold" />
+            <ImageView android:layout_width="15dp" android:layout_height="15dp" android:layout_marginStart="8dp" android:src="@drawable/ic_edit" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Action Buttons: Chỉnh sửa | Xác nhận -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:layout_marginTop="18dp"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/btnAiEdit"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginEnd="8dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_btn_soft"
+            android:gravity="center"
+            android:text="Chỉnh sửa"
+            android:textColor="@color/primary"
+            android:textSize="15.5sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/btnAiConfirm"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="8dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_btn_primary"
+            android:gravity="center"
+            android:text="Xác nhận"
+            android:textColor="#FFFFFF"
+            android:textSize="15.5sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+</LinearLayout>

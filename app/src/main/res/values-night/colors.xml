@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- Brand Colors -->
+    <color name="primary">#635BFF</color>
+    <color name="primary_dark">#4F46E5</color>
+    <color name="primary_light">#818CF8</color>
+    <color name="primary_soft">#22264C</color>
+    <color name="primary_soft_border">#363D78</color>
+    <color name="on_primary">#FFFFFF</color>
+
+    <!-- Backgrounds & Surfaces (Matching Pages 20, 21, 22) -->
+    <color name="bg_screen">#0C0E1D</color>
+    <color name="bg_card">#15182D</color>
+    <color name="bg_card_elevated">#1C203B</color>
+    <color name="bg_input">#15182D</color>
+    <color name="bg_subtle">#1A1E36</color>
+    <color name="bg_bottom_nav">#111426</color>
+    <color name="nav_indicator">#232752</color>
+
+    <!-- Borders & Dividers -->
+    <color name="border_card">#272C4F</color>
+    <color name="border_input">#2A3056</color>
+    <color name="border_pinned">#434A8B</color>
+    <color name="divider">#222644</color>
+
+    <!-- Typography -->
+    <color name="text_primary">#F8FAFC</color>
+    <color name="text_secondary">#94A3B8</color>
+    <color name="text_tertiary">#64748B</color>
+    <color name="text_accent">#818CF8</color>
+
+    <!-- AI Banner & Cards -->
+    <color name="bg_ai_banner">#141830</color>
+    <color name="border_ai_banner">#2A315C</color>
+    <color name="text_ai_banner">#CBD5E1</color>
+    <color name="bg_ai_insight">#1B1B42</color>
+    <color name="border_ai_insight">#2D3469</color>
+
+    <!-- Priority Badges -->
+    <color name="priority_high_bg">#FEE2E2</color>
+    <color name="priority_high_text">#DC2626</color>
+    <color name="priority_high_border">#FCA5A5</color>
+
+    <color name="priority_med_bg">#FEF3C7</color>
+    <color name="priority_med_text">#B45309</color>
+    <color name="priority_med_border">#FCD34D</color>
+
+    <color name="priority_low_bg">#DCFCE7</color>
+    <color name="priority_low_text">#15803D</color>
+    <color name="priority_low_border">#86EFAC</color>
+
+    <!-- Status & Accent Badges -->
+    <color name="badge_remaining_bg">#222854</color>
+    <color name="badge_remaining_text">#C7D2FE</color>
+    <color name="bg_countdown_card">#171B36</color>
+
+    <!-- Streak & Stats -->
+    <color name="bg_streak">#15182D</color>
+    <color name="border_streak">#272C4F</color>
+    <color name="stat_green">#10B981</color>
+    <color name="stat_bar_inactive">#B4B9F8</color>
+    <color name="stat_donut_uncompleted">#C7D2FE</color>
+    <color name="stat_donut_overdue">#EF4444</color>
+
+    <!-- Calendar -->
+    <color name="calendar_has_task_bg">#1E2242</color>
+    <color name="teal_accent">#14B8A6</color>
+    <color name="danger_red">#F87171</color>
+    <color name="danger_soft_bg">#351A24</color>
+
+    <!-- AI Schedule Blocks -->
+    <color name="sched_med_bg">#2B2418</color>
+    <color name="sched_high_purple_bg">#1E2046</color>
+    <color name="sched_break_bg">#132E2B</color>
+    <color name="sched_high_red_bg">#2E1922</color>
+    <color name="sched_low_bg">#142D24</color>
+</resources>

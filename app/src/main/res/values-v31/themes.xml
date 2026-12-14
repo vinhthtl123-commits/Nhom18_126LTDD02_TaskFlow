@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Taskflow.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">#0F2A7A</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_taskflow_logo</item>
+        <item name="postSplashScreenTheme">@style/Theme.Taskflow</item>
+        <item name="android:windowSplashScreenBackground">#0F2A7A</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_taskflow_logo</item>
+    </style>
+</resources>

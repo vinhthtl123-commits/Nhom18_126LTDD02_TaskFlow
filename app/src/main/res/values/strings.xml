@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">TaskFlow</string>
+    <string name="nav_home">Hôm nay</string>
+    <string name="nav_tasks">Công việc</string>
+    <string name="nav_calendar">Lịch</string>
+    <string name="nav_statistics">Thống kê</string>
+    <string name="nav_settings">Cài đặt</string>
+    <string name="widget_description">Hiển thị danh sách công việc hôm nay của bạn</string>
+    <string name="subtask_progress_format">%1$d/%2$d hoàn thành</string>
+</resources>
