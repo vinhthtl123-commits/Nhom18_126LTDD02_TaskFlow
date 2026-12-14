@@ -319,3 +319,5 @@ class CalendarFragment : Fragment() {
                 c1.get(Calendar.DAY_OF_YEAR) == c2.get(Calendar.DAY_OF_YEAR)
     }
 }
+
+// [vinhthtl123-commits] Cap nhat giao dien lich bieu theo doi cong viec
