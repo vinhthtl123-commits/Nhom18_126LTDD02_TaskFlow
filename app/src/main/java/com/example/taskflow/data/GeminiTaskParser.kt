@@ -1,3 +1,6 @@
+/**
+ * Thành phần tích hợp REST API AI (gemini-2.5-flash) phân tích văn bản, giọng nói và quét ảnh lịch thành công việc.
+ */
 package com.example.taskflow.data
 
 import android.util.Log
