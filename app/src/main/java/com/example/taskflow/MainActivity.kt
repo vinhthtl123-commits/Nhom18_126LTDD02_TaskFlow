@@ -90,3 +90,5 @@ class MainActivity : AppCompatActivity(), SensorEventListener {
         binding.bottomNavView.selectedItemId = menuItemId
     }
 }
+
+// [Thinh876] Cap nhat giao dien trang chu va dieu huong TaskFlow
