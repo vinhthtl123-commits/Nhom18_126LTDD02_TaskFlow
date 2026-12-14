@@ -207,3 +207,5 @@ class TaskFlowWidgetProvider : AppWidgetProvider() {
         }
     }
 }
+
+// [Thinh876] Cap nhat tien ich man hinh chinh Home Screen Widget
