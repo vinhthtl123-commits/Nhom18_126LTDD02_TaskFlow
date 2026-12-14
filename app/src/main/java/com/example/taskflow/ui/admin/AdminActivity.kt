@@ -1,3 +1,6 @@
+/**
+ * Màn hình Quản trị viên TaskFlow: quản lý tài khoản người dùng, điểm thưởng tháng và danh mục quà tặng.
+ */
 package com.example.taskflow.ui.admin
 
 import android.content.Intent

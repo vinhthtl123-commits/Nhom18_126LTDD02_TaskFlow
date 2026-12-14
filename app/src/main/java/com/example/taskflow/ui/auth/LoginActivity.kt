@@ -1,3 +1,6 @@
+/**
+ * Màn hình xác thực người dùng TaskFlow (Đăng nhập tài khoản, Google Sign-In và chế độ Khách).
+ */
 package com.example.taskflow.ui.auth
 
 import android.content.Intent
