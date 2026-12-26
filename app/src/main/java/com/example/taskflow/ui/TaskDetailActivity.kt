@@ -200,7 +200,12 @@ class TaskDetailActivity : AppCompatActivity() {
         val df = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault())
         binding.tvTime.text = "${df.format(java.util.Date(task.date))} – ${task.time}"
         binding.tvCategoryValue.text = task.category
-        binding.tvStatusPill.text = if (task.isCompleted) "Hoàn thành" else task.status
+        binding.tvStatusPill.text = when {
+            task.isCompleted -> "Hoàn thành ▾"
+            task.status == "Đang làm" -> "Đang làm ▾"
+            else -> "Mới ▾"
+        }
+        binding.tvStatusPill.setOnClickListener { showStatusDialog() }
         binding.tvMarkCompleteLabel.text = if (task.isCompleted) "Đã hoàn thành" else "Đánh dấu hoàn thành"
 
         startRemainingCountdown()
@@ -225,7 +230,34 @@ class TaskDetailActivity : AppCompatActivity() {
 
         renderChecklist()
     }
+    // SV03 - Huỳnh Công Vũ: cập nhật trạng thái công việc (Mới / Đang làm / Hoàn thành)
+    private fun showStatusDialog() {
+        // Lấy công việc đang mở, không có thì dừng
+        val task = currentTask ?: return
 
+        // labels: chữ hiện cho người dùng, values: giá trị lưu trong SQLite
+        val labels = arrayOf("Mới", "Đang làm", "Hoàn thành")
+        val values = arrayOf("Chưa hoàn thành", "Đang làm", "Hoàn thành")
+
+        // Vị trí trạng thái hiện tại để đánh dấu sẵn, không tìm thấy thì chọn "Mới"
+        val current = if (task.isCompleted) 2 else values.indexOf(task.status).coerceAtLeast(0)
+
+        AlertDialog.Builder(this)
+            .setTitle("Cập nhật trạng thái")
+            .setSingleChoiceItems(labels, current) { dialog, which ->
+                // which: vị trí được chọn (0 = Mới, 1 = Đang làm, 2 = Hoàn thành)
+                task.status = values[which]
+                task.isCompleted = which == 2
+
+                dbHelper.updateTask(task)                                      // Lưu vào SQLite
+                TaskRepository.getInstance(this).refreshTasks(task.userId)     // Làm mới danh sách
+                TaskFlowWidgetProvider.updateAllWidgets(this)                  // Cập nhật widget
+                loadTaskDetails()                                              // Hiện trạng thái mới
+                dialog.dismiss()                                               // Đóng hộp thoại
+            }
+            .setNegativeButton("Hủy", null)
+            .show()
+    }
     private fun renderChecklist() {
         binding.checklistContainer.removeAllViews()
         val items = dbHelper.getChecklistForTask(taskId)
